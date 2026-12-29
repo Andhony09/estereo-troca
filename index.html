@@ -29,7 +29,8 @@ nav{display:flex;flex-direction:column;gap:10px;overflow-y:auto}
 #clock{font-size:46px;line-height:1;text-align:center;font-weight:600;padding-top:8px;font-variant-numeric:tabular-nums}
 #date,#temp{text-align:center;color:var(--dim);font-size:16px}
 #temp{color:var(--ink);font-size:22px;min-height:28px}
-nav a.b{flex:1 0 72px;max-height:116px;flex-direction:column;gap:4px;font-size:16px;padding:6px}
+nav button{flex:1 0 72px;max-height:116px;flex-direction:column;gap:4px;font-size:16px;padding:6px}
+nav button.on{background:var(--red);color:#17181b;font-weight:600}
 main{position:relative;border-radius:22px;overflow:hidden;background:var(--pan)}
 #map{position:absolute;inset:0;background:#1d1f23;font:inherit}
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.7)}
@@ -59,6 +60,14 @@ aside{display:flex;flex-direction:column;gap:12px}
 #pre button.no{color:var(--dim);background:none;border:2px dashed var(--key)}
 #pre.ed button{outline:2px solid var(--red)}
 .row{display:flex;gap:10px}.row>*{flex:1;font-size:17px;padding:0 8px}
+#turn{margin-top:8px;background:var(--red);color:#17181b;border-radius:18px;padding:12px 18px;display:flex;align-items:center;gap:16px}
+#turn svg{width:56px;height:56px;stroke-width:2.500;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#turn b{display:block;font-size:34px;line-height:1;font-weight:600}#turn span{font-size:20px}
+#start{background:var(--red);color:#17181b;font-weight:600}
+#cover{position:absolute;inset:0;background:var(--pan);display:grid;place-items:center;text-align:center;padding:20px;font-size:20px}
+body[data-v=map] main{grid-column:2/-1}body[data-v=mus] aside{grid-column:2/-1}
+body[data-v=map] aside,body[data-v=mus] main{position:fixed;left:-3000px;top:0;width:600px;height:600px}
+body[data-v=mus] #player{flex:1;height:auto}
 dialog{border:0;border-radius:22px;background:var(--pan);color:var(--ink);width:min(520px,92vw);padding:24px}
 dialog::backdrop{background:#000a}dialog h2{margin:0 0 12px;font-size:28px;font-weight:600}
 dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8px 0}
@@ -66,27 +75,26 @@ dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8p
 .me{width:46px!important;height:46px!important;margin:-23px 0 0 -23px!important}
 .me svg{width:46px;height:46px;fill:var(--red);stroke:#fff}
 @media(orientation:portrait),(max-width:860px){
- body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
- nav{flex-direction:row;align-items:center;overflow-x:auto}nav a.b{flex:1 0 76px;height:68px}
+ body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}body[data-v] main,body[data-v] aside{grid-column:1}body[data-v=map] main,body[data-v=mus] aside{grid-row:2/-1}
+ nav{flex-direction:row;align-items:center;overflow-x:auto}nav button{flex:1 0 76px;height:68px}
  nav>div{flex:none} #clock{font-size:34px;padding:0}#date{display:none}
  #player{flex:none;height:152px}#pre button{min-height:56px}}
 @media(orientation:portrait) and (min-height:950px){#player{height:352px}}
 @media(max-width:600px){#temp{display:none}#speed{width:84px;height:84px}#speed b{font-size:34px}}
-</style></head><body>
+</style></head><body data-v="home">
 <nav aria-label="Aplicaciones">
  <div><div id="clock"></div><div id="date"></div><div id="temp"></div></div>
- <a class="b" href="spotify:"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c4-1 7.500-.5 10.500 1M7.500 13c3-.7 6-.4 8.500.9M8 16.200c2.500-.5 4.700-.3 6.500.7"/></svg>Spotify</a>
- <a class="b" href="music://"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>Music</a>
- <a class="b" href="maps://"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Mapas</a>
- <a class="b" href="https://waze.com/ul"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Waze</a>
- <a class="b" href="youtube://"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube</a>
+ <button data-v="home" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="11" height="16" rx="2"/><path d="M18 4h3M18 9h3M18 14h3M18 20h3"/></svg>Inicio</button>
+ <button data-v="map"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Mapa</button>
+ <button data-v="mus"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>Música</button>
+ <button id="voz"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg><span>Voz sí</span></button>
 </nav>
 <main>
  <div id="map"></div>
  <div id="top"><form id="find"><input id="q" type="search" placeholder="¿A dónde vamos?" aria-label="Destino" autocomplete="off"><button>Buscar</button></form>
-  <div id="list" hidden></div><div id="msg" role="status" hidden></div></div>
+  <div id="turn" hidden><svg viewBox="0 0 24 24"><path/></svg><div><b></b><span></span></div></div><div id="list" hidden></div><div id="msg" role="status" hidden></div></div>
  <div id="bot"><button id="speed" aria-label="Velocidad, toca para cambiar unidades"><b>0</b><span>mph</span></button>
-  <div id="trip" hidden><strong></strong><p></p><div><a class="b" id="am">Apple Maps</a><a class="b" id="wz">Waze</a><button id="end">Quitar</button></div></div>
+  <div id="trip" hidden><strong></strong><p></p><div><button id="start" hidden>Iniciar</button><button id="end">Quitar</button></div></div>
   <button id="follow" class="on" aria-label="Centrar en mi troca"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
 </main>
 <aside>
@@ -96,8 +104,8 @@ dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8p
 </aside>
 <dialog id="dlg"><form id="ef"><h2>Botón de música</h2>
  <label for="en">Nombre</label><input id="en" maxlength="24" required>
- <label for="el">Enlace de Spotify</label><input id="el" required autocapitalize="off" autocomplete="off">
- <p>En Spotify: Compartir, luego Copiar enlace. Sirve una playlist, un álbum, un artista o una canción.</p><p id="err" hidden>Ese enlace no es de Spotify. Copia el que empieza con open.spotify.com.</p>
+ <label for="el">Enlace de Spotify, Apple Music o YouTube</label><input id="el" required autocapitalize="off" autocomplete="off">
+ <p>En la app de música: Compartir, luego Copiar enlace. Sirve una playlist, un álbum, una canción o un video.</p><p id="err" hidden>Ese enlace no sirve. Copia uno de Spotify, Apple Music o YouTube.</p>
  <div class="row"><button type="button" id="cancel">Cancelar</button><button>Guardar</button></div></form></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>{
@@ -112,22 +120,41 @@ tick();setInterval(tick,1000);
 
 // Música: seis botones de memoria
 let pre=get('pre',[{n:'Top Hits',u:'playlist/37i9dQZF1DXcBWIGoYBM5M'},{n:'Viva Latino',u:'playlist/37i9dQZF1DX10zKzsJ2jva'},{n:'Rock clásico',u:'playlist/37i9dQZF1DWXRqgorJj26U'},{n:'Hip hop',u:'playlist/37i9dQZF1DX0XUsuxWHRQd'},null,null]);
+// u guarda "tipo/id": los tipos de Spotify tal cual, yt y ytl para YouTube, am para Apple Music
+const src=u=>{const i=u.indexOf('/'),k=u.slice(0,i),d=u.slice(i+1);
+ return k==='yt'?['https://www.youtube.com/embed/'+d+'?playsinline=1','https://youtu.be/'+d]:k==='ytl'?['https://www.youtube.com/embed/videoseries?playsinline=1&list='+d,'https://www.youtube.com/playlist?list='+d]
+ :k==='am'?['https://embed.music.apple.com/'+d,'https://music.apple.com/'+d]:['https://open.spotify.com/embed/'+u+'?theme=0','https://open.spotify.com/'+u]};
+const parse=t=>{let m;
+ if(m=t.match(/(?:open\.spotify\.com\/(?:intl-[\w-]+\/)?|spotify:)(playlist|album|artist|track|show|episode)[/:](\w+)/))return m[1]+'/'+m[2];
+ if(m=t.match(/music\.apple\.com\/([\w./%-]+(?:\?i=\d+)?)/))return 'am/'+m[1];
+ if(m=t.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/))([\w-]{11})/))return 'yt/'+m[1];
+ if(m=t.match(/youtube\.com\/playlist\?(?:[^#\s]*&)?list=([\w-]+)/))return 'ytl/'+m[1]};
 let cur=get('cur',1),editing=false,slot=0;
 const play=i=>{cur=i;put('cur',i);const f=document.createElement('iframe');
- f.src='https://open.spotify.com/embed/'+pre[i].u+'?theme=0';f.title='Spotify: '+pre[i].n;
- f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';$('player').replaceChildren(f);draw()};
+ f.src=src(pre[i].u)[0];f.title='Música: '+pre[i].n;
+ f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';$('player').replaceChildren(f);cover();draw()};
+// Si suena un video, se tapa la imagen con la troca en movimiento; el audio sigue
+let moving=false;const cover=()=>{const y=moving&&/^ytl?\//.test(pre[cur]?.u||''),c=$('cover');if(!y)c?.remove();else if(!c){const d=document.createElement('div');d.id='cover';d.textContent='El video se oculta mientras manejas. El audio sigue.';$('player').append(d)}};
 const draw=()=>{$('pre').className=editing?'ed':'';$('edit').textContent=editing?'Listo':'Editar botones';
  $('pre').replaceChildren(...pre.map((p,i)=>{const b=document.createElement('button');b.textContent=p?p.n:'+ Agregar';
   b.className=!p?'no':i===cur?'on':'';b.onclick=()=>p&&!editing?play(i):open(i);return b}))};
-const open=i=>{slot=i;$('en').value=pre[i]?.n||'';$('el').value=pre[i]?'https://open.spotify.com/'+pre[i].u:'';$('err').hidden=true;$('dlg').showModal()};
+const open=i=>{slot=i;$('en').value=pre[i]?.n||'';$('el').value=pre[i]?src(pre[i].u)[1]:'';$('err').hidden=true;$('dlg').showModal()};
 $('edit').onclick=()=>{editing=!editing;draw()};
 $('cancel').onclick=()=>$('dlg').close();
 $('ef').onsubmit=e=>{e.preventDefault();
- const m=$('el').value.match(/(?:open\.spotify\.com\/(?:intl-[\w-]+\/)?|spotify:)(playlist|album|artist|track|show|episode)[/:](\w+)/);
+ const m=parse($('el').value.trim());
  if(!m){$('err').hidden=false;return}
- pre[slot]={n:$('en').value.trim()||'Mi música',u:m[1]+'/'+m[2]};put('pre',pre);editing=false;$('dlg').close();play(slot)};
+ pre[slot]={n:$('en').value.trim()||'Mi música',u:m};put('pre',pre);editing=false;$('dlg').close();play(slot)};
 if(!pre[cur])cur=pre.findIndex(Boolean);
 if(cur>=0)play(cur);else draw();
+
+// Vistas: todo se queda dentro de la pantalla y la música no se corta al cambiar
+const views=document.querySelectorAll('nav [data-v]');
+views.forEach(b=>b.onclick=()=>{document.body.dataset.v=b.dataset.v;views.forEach(x=>x.classList.toggle('on',x===b))});
+let voice=get('voice',true);const vt=()=>{$('voz').lastElementChild.textContent=voice?'Voz sí':'Voz no'};vt();
+const talk=t=>{if(!voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=speechSynthesis.getVoices();
+ u.lang='es-MX';u.voice=v.find(x=>x.lang==='es-MX')||v.find(x=>x.lang.startsWith('es'))||null;speechSynthesis.speak(u)};
+$('voz').onclick=()=>{voice=!voice;put('voice',voice);vt();if(voice)talk('Voz activada');else window.speechSynthesis?.cancel()};
 
 // Pantalla: completa y siempre encendida
 const el=document.documentElement,fs=el.requestFullscreen||el.webkitRequestFullscreen;
@@ -156,10 +183,10 @@ let watch=null;
 const locate=()=>{if(!navigator.geolocation||!isSecureContext){say('El GPS necesita que la página esté publicada con https.');return}
  if(watch!==null)navigator.geolocation.clearWatch(watch);
  watch=navigator.geolocation.watchPosition(p=>{const first=!pos,c=p.coords;pos=[c.latitude,c.longitude];say('');
-  mps=c.speed>0?c.speed:0;spd();
+  mps=c.speed>0?c.speed:0;spd();if(moving!==mps>2.5){moving=mps>2.5;cover()}
   if(me)me.setLatLng(pos);else me=L.marker(pos,{icon,interactive:false}).addTo(map);
   if(c.heading!=null&&!isNaN(c.heading)&&mps>1)me.getElement().firstChild.style.transform=`rotate(${c.heading}deg)`;
-  if(follow)first?map.setView(pos,16):map.panTo(pos);weather()},
+  if(follow)first?map.setView(pos,16):map.panTo(pos);weather();guide(c.accuracy)},
  e=>say(e.code===1?'Activa la ubicación: Ajustes, Privacidad, Localización, Safari.':'Buscando señal de GPS…'),
  {enableHighAccuracy:true,maximumAge:1000,timeout:20000})};
 locate();new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
@@ -174,18 +201,56 @@ $('find').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!
   say('');$('list').hidden=false;$('list').replaceChildren(...a.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.display_name;
    b.onclick=()=>{$('list').hidden=true;go([+x.lat,+x.lon],x.display_name)};return b}))
  }catch{if(n===job)say('No se pudo buscar. Revisa el internet.')}};
-const clear=()=>{line?.remove();line=null;$('trip').hidden=true};
+let route=null,nav=false,dest=null,off=0,last=0;
+const clear=()=>{line?.remove();line=null;route=null;nav=false;$('turn').hidden=$('start').hidden=true;$('find').hidden=false;$('trip').hidden=true};
+const SIDE={left:'a la izquierda',right:'a la derecha','slight left':'ligeramente a la izquierda','slight right':'ligeramente a la derecha','sharp left':'cerrado a la izquierda','sharp right':'cerrado a la derecha'};
+const say1=s=>{const m=s.maneuver,d=m.modifier,on=s.name?' en '+s.name:'',lado=/left/.test(d)?'izquierda':'derecha';
+ if(m.type==='arrive')return 'Llegas a tu destino';
+ if(m.type==='roundabout'||m.type==='rotary')return `En la glorieta, toma la salida ${m.exit||1}`+on;
+ if(d==='uturn')return 'Da vuelta en U'+on;
+ if(m.type==='on ramp')return 'Toma la rampa'+(SIDE[d]?' '+SIDE[d]:'')+on;
+ if(m.type==='off ramp')return 'Toma la salida'+(SIDE[d]?' '+SIDE[d]:'')+on;
+ if(m.type==='merge')return 'Incorpórate'+on;
+ if(m.type==='fork')return d==='straight'?'Sigue derecho'+on:'Mantente a la '+lado+on;
+ if(!d||d==='straight'||m.type==='new name')return 'Sigue derecho'+on;
+ return 'Da vuelta '+SIDE[d]+on};
+const pic=m=>m.type==='arrive'?'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z':m.modifier==='uturn'?'M17 21V9a5 5 0 0 0-10 0v7M3 12l4 4 4-4':m.type!=='new name'&&/left/.test(m.modifier)?'M18 21v-8a4 4 0 0 0-4-4H5M10 4 5 9l5 5':m.type!=='new name'&&/right/.test(m.modifier)?'M6 21v-8a4 4 0 0 1 4-4h9M14 4l5 5-5 5':'M12 21V4M6 10l6-6 6 6';
+const far=(m,v)=>{if(unit==='mph'){const f=m*3.28084;if(f<1000){const n=Math.max(50,Math.round(f/50)*50);return n+(v?' pies':' ft')}
+  const mi=Math.round(m/160.934)/10;return v?mi===.5?'media milla':mi===1?'una milla':mi+' millas':mi+' mi'}
+ if(m<950){const n=Math.max(20,Math.round(m/10)*10);return n+(v?' metros':' m')}const k=Math.round(m/100)/10;return v?k===1?'un kilómetro':k+' kilómetros':k+' km'};
+const total=(m,d)=>{m=Math.max(1,Math.round(m/60));const h=Math.floor(m/60),mi=unit==='mph';return `${h?h+' h ':''}${m%60} min · ${(d/(mi?1609.34:1000)).toFixed(1)} ${mi?'mi':'km'}`};
+// Une los pasos en una sola línea con su distancia acumulada
+const build=d=>{const pts=[],steps=[];let acc=0;
+ for(const s of d.legs[0].steps){steps.push({s,at:acc,said:0});
+  for(const c of s.geometry.coordinates){const q=pts[pts.length-1];if(q){const l=map.distance([q[1],q[0]],[c[1],c[0]]);if(!l)continue;acc+=l}pts.push([c[0],c[1],acc])}}
+ return {pts,steps,len:acc,dur:d.duration,at:0}};
+// Punto de la ruta más cercano a la troca; prefiere lo que sigue adelante
+const snap=()=>{const kx=111320*Math.cos(pos[0]*Math.PI/180),ky=110540;let best={d:1/0,at:0};
+ for(let i=1;i<route.pts.length;i++){const [a,b,s0]=route.pts[i-1],[x,y,s1]=route.pts[i];if(s1<route.at-150)continue;if(s0>route.at+3000&&best.d<60)break;
+  const ax=(a-pos[1])*kx,ay=(b-pos[0])*ky,dx=(x-a)*kx,dy=(y-b)*ky,t=Math.max(0,Math.min(1,-(ax*dx+ay*dy)/(dx*dx+dy*dy||1))),h=Math.hypot(ax+t*dx,ay+t*dy);
+  if(h<best.d-1)best={d:h,at:s0+t*(s1-s0)}}return best};
+const guide=acc=>{if(!nav||!route)return;const n=snap();
+ if(n.d>Math.max(60,acc||0)){if(++off>=3&&Date.now()-last>15000){off=0;talk('Recalculando ruta');go(dest.to,dest.name,true)}return}
+ off=0;route.at=n.at;const left=route.len-n.at;
+ if(left<40){talk('Llegaste a tu destino');clear();say('Llegaste a tu destino.');setTimeout(()=>say(''),8000);return}
+ $('trip').querySelector('strong').textContent=total(route.dur*left/route.len,left);
+ const k=route.steps.find((x,i)=>i&&x.at>n.at+8)||route.steps[route.steps.length-1],m=Math.max(0,k.at-n.at),t=say1(k.s);
+ $('turn').hidden=false;$('turn').querySelector('path').setAttribute('d',pic(k.s.maneuver));$('turn').querySelector('b').textContent=far(m);$('turn').querySelector('span').textContent=t;
+ // Avisa tres veces: de lejos, cerca y al llegar; más pronto si vas rápido
+ const near=Math.max(35,mps*5),mid=Math.max(200,mps*16),lvl=m<near?3:m<mid?2:m<Math.max(800,mps*45)?1:0;
+ if(lvl>k.said){k.said=lvl;talk(lvl===3?t:'En '+far(m,true)+', '+t[0].toLowerCase()+t.slice(1))}};
+$('start').onclick=()=>{nav=true;off=0;$('start').hidden=true;$('find').hidden=true;$('list').hidden=true;setFollow(true);map.setView(pos,17);talk('Vamos. Maneja con cuidado.');setTimeout(()=>guide(),1800)};
 $('end').onclick=()=>{job++;clear();say('');$('q').value='';setFollow(true);if(pos)map.setView(pos,16)};
-const go=async(to,name)=>{const n=++job;clear();$('trip').hidden=false;const [t,p]=[$('trip').querySelector('strong'),$('trip').querySelector('p')];
- p.textContent=name;$('am').href=`https://maps.apple.com/?daddr=${to}&dirflg=d`;$('wz').href=`https://waze.com/ul?ll=${to}&navigate=yes`;
- setFollow(false);line=L.layerGroup([L.circleMarker(to,{radius:11,color:'#fff',weight:3,fillColor:'#ff5146',fillOpacity:1})]).addTo(map);map.setView(to,14);
- if(!pos){t.textContent='Sin GPS todavía';return}
- t.textContent='Calculando ruta…';
- try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${pos[1]},${pos[0]};${to[1]},${to[0]}?overview=full&geometries=geojson`);
+const go=async(to,name,again)=>{const n=++job;last=Date.now();dest={to,name};const [t,p]=[$('trip').querySelector('strong'),$('trip').querySelector('p')];
+ if(!again){clear();$('trip').hidden=false;p.textContent=name;setFollow(false);map.setView(to,14);t.textContent='Calculando ruta…'}
+ const pin=L.circleMarker(to,{radius:11,color:'#fff',weight:3,fillColor:'#ff5146',fillOpacity:1});
+ if(!line)line=L.layerGroup([pin]).addTo(map);
+ if(!pos){t.textContent='Sin GPS todavía. Vuelve a buscar cuando aparezca tu ubicación.';return}
+ try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${pos[1]},${pos[0]};${to[1]},${to[0]}?overview=false&steps=true&geometries=geojson`);
   if(!r.ok)throw 0;const d=(await r.json()).routes[0];if(n!==job)return;
-  const g=L.geoJSON(d.geometry,{style:{color:'#ff5146',weight:8,opacity:.9}}).addTo(line);map.fitBounds(g.getBounds(),{paddingTopLeft:[40,100],paddingBottomRight:[40,170]});
-  const m=Math.round(d.duration/60),h=Math.floor(m/60),mi=unit==='mph';
-  t.textContent=`${h?h+' h ':''}${m%60} min · ${(d.distance/(mi?1609.34:1000)).toFixed(1)} ${mi?'mi':'km'}`
- }catch{if(n===job)t.textContent='No se pudo trazar la ruta'}};
+  route=build(d);line.clearLayers();const g=L.polyline(route.pts.map(c=>[c[1],c[0]]),{color:'#ff5146',weight:8,opacity:.9}).addTo(line);pin.addTo(line);
+  t.textContent=total(d.duration,d.distance);
+  if(again)guide();else{$('start').hidden=false;map.fitBounds(g.getBounds(),{paddingTopLeft:[40,100],paddingBottomRight:[40,215]})}
+ }catch{if(n===job&&!again)t.textContent='No se pudo trazar la ruta. Revisa el internet.'}};
 }
 }</script></body></html>
