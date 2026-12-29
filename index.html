@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Estéreo de mi troca</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mi troca">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#17181b">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{color-scheme:dark;--bg:#17181b;--pan:#24262a;--key:#33363c;--ink:#f4f2ee;--dim:#b3b4b8;--red:#ff5146}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 18px/1.3 'Barlow Semi Condensed',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;
+ display:grid;gap:12px;grid-template:minmax(0,1fr)/132px minmax(0,1fr) minmax(300px,34%);
+ padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+button,input,a.b{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--key);min-height:56px;padding:0 16px;text-decoration:none}
+button,a.b{cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+button:active,a.b:active{background:#474b53}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input{background:#fff;color:#17181b;width:100%}
+[hidden]{display:none!important}
+button svg,a.b svg,.me svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+#clock{font-size:46px;line-height:1;text-align:center;font-weight:600;padding-top:8px;font-variant-numeric:tabular-nums}
+#date,#temp{text-align:center;color:var(--dim);font-size:16px}
+#temp{color:var(--ink);font-size:22px;min-height:28px}
+nav a.b{flex:1 0 72px;max-height:116px;flex-direction:column;gap:4px;font-size:16px;padding:6px}
+main{position:relative;border-radius:22px;overflow:hidden;background:var(--pan)}
+#map{position:absolute;inset:0;background:#1d1f23;font:inherit}
+.leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.92) contrast(.9) saturate(.7)}
+.leaflet-control-attribution{font-size:11px;background:#17181bcc!important;color:var(--dim)!important}
+.leaflet-control-attribution a{color:var(--ink)!important}
+#top,#bot{position:absolute;z-index:900;left:14px;right:14px}
+#top{top:14px}#top form{display:flex;gap:8px}
+#top form button{background:var(--red);color:#17181b;font-weight:600}
+#list{margin-top:8px;background:var(--pan);border-radius:14px;max-height:45vh;overflow:auto}
+#list button{width:100%;justify-content:flex-start;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--key);padding:10px 16px}
+#msg{margin-top:8px;background:var(--pan);border-radius:14px;padding:12px 16px}
+#bot{bottom:26px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}#bot>*{pointer-events:auto}
+#speed{flex-direction:column;gap:0;background:var(--ink);color:#17181b;width:112px;height:112px;border-radius:50%;padding:0;font-size:16px;flex:none}
+#speed b{font-size:48px;line-height:.95;font-weight:600;font-variant-numeric:tabular-nums}
+#trip{flex:1;background:var(--pan);border-radius:18px;padding:12px 14px}
+#trip strong{font-size:24px;font-weight:600;display:block}
+#trip p{margin:0 0 8px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#trip div{display:flex;gap:8px;flex-wrap:wrap}#trip div>*{flex:1 0 auto;min-height:48px;padding:0 10px;font-size:17px;white-space:nowrap}
+#follow{margin-left:auto;width:64px;height:64px;border-radius:50%;padding:0;background:var(--pan);flex:none}
+#follow.on{color:var(--red)}
+aside{display:flex;flex-direction:column;gap:12px}
+#player{flex:1;min-height:152px;border-radius:22px;overflow:hidden;background:var(--pan);position:relative}
+#player iframe{border:0;width:100%;height:100%;display:block}
+#pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#pre button{min-height:76px;padding:6px 8px;font-size:17px;line-height:1.15;overflow:hidden}
+#pre button.on{background:var(--red);color:#17181b;font-weight:600}
+#pre button.no{color:var(--dim);background:none;border:2px dashed var(--key)}
+#pre.ed button{outline:2px solid var(--red)}
+.row{display:flex;gap:10px}.row>*{flex:1;font-size:17px;padding:0 8px}
+dialog{border:0;border-radius:22px;background:var(--pan);color:var(--ink);width:min(520px,92vw);padding:24px}
+dialog::backdrop{background:#000a}dialog h2{margin:0 0 12px;font-size:28px;font-weight:600}
+dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8px 0}
+#err{color:var(--red)}
+.me{width:46px!important;height:46px!important;margin:-23px 0 0 -23px!important}
+.me svg{width:46px;height:46px;fill:var(--red);stroke:#fff}
+@media(orientation:portrait),(max-width:860px){
+ body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+ nav{flex-direction:row;align-items:center;overflow-x:auto}nav a.b{flex:1 0 76px;height:68px}
+ nav>div{flex:none} #clock{font-size:34px;padding:0}#date{display:none}
+ #player{flex:none;height:152px}#pre button{min-height:56px}}
+@media(orientation:portrait) and (min-height:950px){#player{height:352px}}
+@media(max-width:600px){#temp{display:none}#speed{width:84px;height:84px}#speed b{font-size:34px}}
+</style></head><body>
+<nav aria-label="Aplicaciones">
+ <div><div id="clock"></div><div id="date"></div><div id="temp"></div></div>
+ <a class="b" href="spotify:"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M7 9.5c4-1 7.500-.5 10.500 1M7.500 13c3-.7 6-.4 8.500.9M8 16.200c2.500-.5 4.700-.3 6.500.7"/></svg>Spotify</a>
+ <a class="b" href="music://"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg>Music</a>
+ <a class="b" href="maps://"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Mapas</a>
+ <a class="b" href="https://waze.com/ul"><svg viewBox="0 0 24 24"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Waze</a>
+ <a class="b" href="youtube://"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg>YouTube</a>
+</nav>
+<main>
+ <div id="map"></div>
+ <div id="top"><form id="find"><input id="q" type="search" placeholder="¿A dónde vamos?" aria-label="Destino" autocomplete="off"><button>Buscar</button></form>
+  <div id="list" hidden></div><div id="msg" role="status" hidden></div></div>
+ <div id="bot"><button id="speed" aria-label="Velocidad, toca para cambiar unidades"><b>0</b><span>mph</span></button>
+  <div id="trip" hidden><strong></strong><p></p><div><a class="b" id="am">Apple Maps</a><a class="b" id="wz">Waze</a><button id="end">Quitar</button></div></div>
+  <button id="follow" class="on" aria-label="Centrar en mi troca"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button></div>
+</main>
+<aside>
+ <div id="player"></div>
+ <div id="pre"></div>
+ <div class="row"><button id="edit">Editar botones</button><button id="full">Pantalla completa</button></div>
+</aside>
+<dialog id="dlg"><form id="ef"><h2>Botón de música</h2>
+ <label for="en">Nombre</label><input id="en" maxlength="24" required>
+ <label for="el">Enlace de Spotify</label><input id="el" required autocapitalize="off" autocomplete="off">
+ <p>En Spotify: Compartir, luego Copiar enlace. Sirve una playlist, un álbum, un artista o una canción.</p><p id="err" hidden>Ese enlace no es de Spotify. Copia el que empieza con open.spotify.com.</p>
+ <div class="row"><button type="button" id="cancel">Cancelar</button><button>Guardar</button></div></form></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+
+// Reloj
+const tick=()=>{const d=new Date();$('clock').textContent=d.toLocaleTimeString('es-US',{hour:'numeric',minute:'2-digit'}).replace(/\s*[ap]\.?\s*m\.?/i,'');
+ $('date').textContent=d.toLocaleDateString('es',{weekday:'short',day:'numeric',month:'short'})};
+tick();setInterval(tick,1000);
+
+// Música: seis botones de memoria
+let pre=get('pre',[{n:'Top Hits',u:'playlist/37i9dQZF1DXcBWIGoYBM5M'},{n:'Viva Latino',u:'playlist/37i9dQZF1DX10zKzsJ2jva'},{n:'Rock clásico',u:'playlist/37i9dQZF1DWXRqgorJj26U'},{n:'Hip hop',u:'playlist/37i9dQZF1DX0XUsuxWHRQd'},null,null]);
+let cur=get('cur',1),editing=false,slot=0;
+const play=i=>{cur=i;put('cur',i);const f=document.createElement('iframe');
+ f.src='https://open.spotify.com/embed/'+pre[i].u+'?theme=0';f.title='Spotify: '+pre[i].n;
+ f.allow='autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';$('player').replaceChildren(f);draw()};
+const draw=()=>{$('pre').className=editing?'ed':'';$('edit').textContent=editing?'Listo':'Editar botones';
+ $('pre').replaceChildren(...pre.map((p,i)=>{const b=document.createElement('button');b.textContent=p?p.n:'+ Agregar';
+  b.className=!p?'no':i===cur?'on':'';b.onclick=()=>p&&!editing?play(i):open(i);return b}))};
+const open=i=>{slot=i;$('en').value=pre[i]?.n||'';$('el').value=pre[i]?'https://open.spotify.com/'+pre[i].u:'';$('err').hidden=true;$('dlg').showModal()};
+$('edit').onclick=()=>{editing=!editing;draw()};
+$('cancel').onclick=()=>$('dlg').close();
+$('ef').onsubmit=e=>{e.preventDefault();
+ const m=$('el').value.match(/(?:open\.spotify\.com\/(?:intl-[\w-]+\/)?|spotify:)(playlist|album|artist|track|show|episode)[/:](\w+)/);
+ if(!m){$('err').hidden=false;return}
+ pre[slot]={n:$('en').value.trim()||'Mi música',u:m[1]+'/'+m[2]};put('pre',pre);editing=false;$('dlg').close();play(slot)};
+if(!pre[cur])cur=pre.findIndex(Boolean);
+if(cur>=0)play(cur);else draw();
+
+// Pantalla: completa y siempre encendida
+const el=document.documentElement,fs=el.requestFullscreen||el.webkitRequestFullscreen;
+$('full').hidden=!fs||navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+$('full').onclick=()=>{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document);else fs.call(el)};
+const awake=()=>{if(document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
+awake();document.addEventListener('visibilitychange',awake);document.addEventListener('click',awake,{once:true});
+
+// Mapa y GPS
+const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+if(!window.L)say('No cargó el mapa. Revisa el internet del iPad y vuelve a abrir.');
+else{
+const map=L.map('map',{zoomControl:false}).setView([31,-103],5);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+let pos=null,me=null,line=null,follow=true,unit=get('unit','mph'),mps=0,wx=0,job=0;
+const setFollow=v=>{follow=v;$('follow').classList.toggle('on',v)};
+const spd=()=>{$('speed').firstChild.textContent=Math.round(mps*(unit==='mph'?2.23694:3.6));$('speed').lastChild.textContent=unit};
+$('speed').onclick=()=>{unit=unit==='mph'?'km/h':'mph';put('unit',unit);spd();wx=0;weather()};spd();
+map.on('dragstart',()=>setFollow(false));
+$('follow').onclick=()=>{setFollow(true);if(pos)map.setView(pos,16);else locate()};
+const weather=async()=>{if(!pos||Date.now()-wx<9e5)return;wx=Date.now();
+ try{const f=unit==='mph',r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos[0].toFixed(2)}&longitude=${pos[1].toFixed(2)}&current=temperature_2m&temperature_unit=${f?'fahrenheit':'celsius'}`);
+ if(!r.ok)throw 0;$('temp').textContent=Math.round((await r.json()).current.temperature_2m)+(f?' °F':' °C')}catch{wx=Date.now()-84e4}};
+const icon=L.divIcon({className:'me',html:'<svg viewBox="0 0 24 24"><path d="m12 2 8 19-8-4-8 4z"/></svg>'});
+let watch=null;
+const locate=()=>{if(!navigator.geolocation||!isSecureContext){say('El GPS necesita que la página esté publicada con https.');return}
+ if(watch!==null)navigator.geolocation.clearWatch(watch);
+ watch=navigator.geolocation.watchPosition(p=>{const first=!pos,c=p.coords;pos=[c.latitude,c.longitude];say('');
+  mps=c.speed>0?c.speed:0;spd();
+  if(me)me.setLatLng(pos);else me=L.marker(pos,{icon,interactive:false}).addTo(map);
+  if(c.heading!=null&&!isNaN(c.heading)&&mps>1)me.getElement().firstChild.style.transform=`rotate(${c.heading}deg)`;
+  if(follow)first?map.setView(pos,16):map.panTo(pos);weather()},
+ e=>say(e.code===1?'Activa la ubicación: Ajustes, Privacidad, Localización, Safari.':'Buscando señal de GPS…'),
+ {enableHighAccuracy:true,maximumAge:1000,timeout:20000})};
+locate();new ResizeObserver(()=>map.invalidateSize()).observe($('map'));
+
+// Buscar destino y trazar ruta
+$('find').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').blur();$('list').hidden=true;say('Buscando…');
+ const n=++job;
+ try{const v=pos?`&viewbox=${pos[1]-1},${pos[0]+1},${pos[1]+1},${pos[0]-1}`:'';
+  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=es&q='+encodeURIComponent(q)+v);
+  if(!r.ok)throw 0;const a=await r.json();if(n!==job)return;
+  if(!a.length)return say('No encontré ese lugar. Prueba con la dirección y la ciudad.');
+  say('');$('list').hidden=false;$('list').replaceChildren(...a.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.display_name;
+   b.onclick=()=>{$('list').hidden=true;go([+x.lat,+x.lon],x.display_name)};return b}))
+ }catch{if(n===job)say('No se pudo buscar. Revisa el internet.')}};
+const clear=()=>{line?.remove();line=null;$('trip').hidden=true};
+$('end').onclick=()=>{job++;clear();say('');$('q').value='';setFollow(true);if(pos)map.setView(pos,16)};
+const go=async(to,name)=>{const n=++job;clear();$('trip').hidden=false;const [t,p]=[$('trip').querySelector('strong'),$('trip').querySelector('p')];
+ p.textContent=name;$('am').href=`https://maps.apple.com/?daddr=${to}&dirflg=d`;$('wz').href=`https://waze.com/ul?ll=${to}&navigate=yes`;
+ setFollow(false);line=L.layerGroup([L.circleMarker(to,{radius:11,color:'#fff',weight:3,fillColor:'#ff5146',fillOpacity:1})]).addTo(map);map.setView(to,14);
+ if(!pos){t.textContent='Sin GPS todavía';return}
+ t.textContent='Calculando ruta…';
+ try{const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${pos[1]},${pos[0]};${to[1]},${to[0]}?overview=full&geometries=geojson`);
+  if(!r.ok)throw 0;const d=(await r.json()).routes[0];if(n!==job)return;
+  const g=L.geoJSON(d.geometry,{style:{color:'#ff5146',weight:8,opacity:.9}}).addTo(line);map.fitBounds(g.getBounds(),{paddingTopLeft:[40,100],paddingBottomRight:[40,170]});
+  const m=Math.round(d.duration/60),h=Math.floor(m/60),mi=unit==='mph';
+  t.textContent=`${h?h+' h ':''}${m%60} min · ${(d.distance/(mi?1609.34:1000)).toFixed(1)} ${mi?'mi':'km'}`
+ }catch{if(n===job)t.textContent='No se pudo trazar la ruta'}};
+}
+}</script></body></html>
