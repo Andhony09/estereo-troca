@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-ver="7"><head><meta charset="utf-8">
+<html lang="es" data-ver="8"><head><meta charset="utf-8">
 <title>Estéreo de mi troca</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7,16 +7,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi troca">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#17181b">
+<meta name="theme-color" content="#0d3b56">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="maplibre/maplibre-gl.css">
 <style>
-:root{color-scheme:dark;--bg:#17181b;--pan:#24262a;--key:#33363c;--ink:#f4f2ee;--dim:#b3b4b8;--red:#ff5146}
+:root{color-scheme:dark;--bg:#101b28;--pan:#1c2c3c;--key:#2f4356;--ink:#f4f2ee;--dim:#b4c0cb;--red:#ff6a3d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font:500 18px/1.3 'Barlow Semi Condensed',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;
- display:grid;gap:12px;grid-template:minmax(0,1fr)/132px minmax(0,1fr) minmax(300px,34%);
+body{background:linear-gradient(160deg,#0d3b56,#14243a 55%,#0c141f) fixed;color:var(--ink);font:500 17px/1.3 'Hanken Grotesk',system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;
+ display:grid;gap:12px;grid-template:minmax(0,1fr)/104px minmax(0,1fr) minmax(300px,37%);
  padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 button,input,a.b{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--key);min-height:56px;padding:0 16px;text-decoration:none}
 button,a.b{cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
@@ -40,7 +40,7 @@ main{position:relative;border-radius:22px;overflow:hidden;background:var(--pan)}
 #list{margin-top:8px;background:var(--pan);border-radius:14px;max-height:45vh;overflow:auto}
 #list button{width:100%;justify-content:flex-start;text-align:left;background:none;border-radius:0;border-bottom:1px solid var(--key);padding:10px 16px}
 #msg{margin-top:8px;background:var(--pan);border-radius:14px;padding:12px 16px}
-#bot{bottom:26px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}#bot>*{pointer-events:auto}
+#bot{bottom:42px;display:flex;align-items:flex-end;gap:10px;pointer-events:none}#bot>*{pointer-events:auto}
 #speed{flex-direction:column;box-shadow:0 2px 10px #0006;gap:0;background:var(--ink);color:#17181b;width:112px;height:112px;border-radius:50%;padding:0;font-size:16px;flex:none}
 #speed b{font-size:48px;line-height:.95;font-weight:600;font-variant-numeric:tabular-nums}
 #trip{flex:1;background:var(--pan);border-radius:18px;padding:12px 14px}
@@ -93,7 +93,7 @@ body.spn[data-v=mus] #pre,body.spn[data-v=mus] .row{display:none}
 [data-v=mus] #sp button.hm{display:flex;position:absolute;left:16px;top:16px;background:#ffffff26;color:#fff;padding-left:10px;font-size:20px}
 [data-v=mus] #sp button.lb{font-size:20px;display:flex;position:absolute;right:16px;top:16px;background:#ffffff26;color:#fff}
 [data-v=mus] #lib .ls button{min-height:76px;font-size:22px}[data-v=mus] #lib .ls i{width:60px;height:60px}
-body.nv[data-v=mus] #turn{position:fixed;z-index:950;margin:0;top:max(12px,env(safe-area-inset-top));left:calc(156px + env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));cursor:pointer}
+body.nv[data-v=mus] #turn{position:fixed;z-index:950;margin:0;top:max(12px,env(safe-area-inset-top));left:calc(128px + env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));cursor:pointer}
 body.nv[data-v=mus] #player{margin-top:98px}
 [data-v=mus] #sp button.fb{display:flex;position:absolute;right:150px;top:16px;width:56px;padding:0;background:#ffffff26;color:#fff}
 body.fs.spn[data-v=mus]{padding:0}body.fs.spn[data-v=mus] nav{display:none}
@@ -112,9 +112,34 @@ body.fs.nv.spn[data-v=mus] #sp .art{width:min(100%,calc(100vh - 260px))}
 dialog{max-height:92vh;overflow:auto}dialog ol{margin:0;padding-left:22px}dialog li{margin:8px 0}dialog li a{color:var(--ink)}
 dialog code{display:block;background:var(--bg);border-radius:8px;padding:10px;margin-top:6px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 @media(orientation:portrait),(max-width:860px){[data-v=mus] #sp{padding-top:88px;grid-template:minmax(0,1fr) auto auto auto auto/minmax(0,1fr)}[data-v=mus] #sp>*{grid-column:1!important}[data-v=mus] #sp .art,body.fs.spn[data-v=mus] #sp .art{grid-row:1;width:auto;height:100%;max-width:100%;justify-self:center;align-self:center;max-height:min(100%,72vw)}[data-v=mus] #sp .now{text-align:center}
- body.nv[data-v=mus] #turn{top:calc(max(12px,env(safe-area-inset-top)) + 80px);left:12px}
+ body.nv[data-v=mus] #turn{top:calc(max(12px,env(safe-area-inset-top)) + 100px);left:12px}
  body:not([data-v=mus]) #sp .art{max-height:150px}}
 @media(max-width:860px) and (max-height:949px){body:not([data-v=mus]) #sp .art{display:none}}
+/* Diseño de tarjetas */
+#clock{font-size:36px}
+nav button{background:none;padding:4px;gap:6px;font-size:15px;flex:0 1 auto;min-height:96px}nav button:active{background:#ffffff1a}
+nav button svg{width:64px;height:64px;padding:15px;border-radius:17px;background:#5a6877;color:#fff}
+nav [data-v=home] svg{background:var(--red)}nav [data-v=map] svg{background:#2f86ff}nav [data-v=mus] svg{background:#1f9d55}
+nav button.on{background:none;color:var(--ink)}nav button.on svg{box-shadow:0 0 0 3px #14283a,0 0 0 6px #fff}
+nav{padding:0 4px}
+#speed{flex-direction:row;align-items:baseline;gap:8px;width:auto;min-width:132px;height:72px;border-radius:20px;padding:0 18px;font-size:18px;align-items:center}
+#speed b{font-size:44px}
+#top form input,#top form button{min-height:64px;border-radius:18px;font-size:19px}#top form{filter:drop-shadow(0 2px 8px #0005)}
+#places{background:var(--red);color:#1d0d06;border-radius:22px;padding:18px;display:none;flex-direction:column;justify-content:space-between;gap:12px}
+#places header{display:flex;justify-content:space-between;align-items:center;gap:8px}#places h2{margin:0;font-size:22px;font-weight:600}
+#places header button{background:none;min-height:44px;padding:0 10px;font-size:16px;text-decoration:underline}
+#places>div{display:flex;gap:12px}#places>div button{flex:1;flex-direction:column;gap:2px;background:#1d0d06;color:#fff;min-height:92px;border-radius:18px;font-size:21px;font-weight:600;padding:8px}
+#places>div span{font-size:14px;font-weight:500;color:#ffd9cb;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#places.ed>div button{outline:3px dashed #1d0d06;outline-offset:3px}
+body[data-v=home] #places{display:flex}body[data-v=home] #pre,body[data-v=home] aside>.row{display:none}
+body[data-v=home] #sp{background:#f4f2ee;color:#16202b;display:grid;grid-template:minmax(0,1fr) auto auto/minmax(0,44%) minmax(0,1fr);gap:12px 16px;padding:18px}
+body[data-v=home] #sp .art{grid-area:1/1;width:100%;max-height:100%;align-self:center;background-color:#dcd8d0}
+body[data-v=home] #sp .now{grid-area:1/2;text-align:left;align-self:center}
+body[data-v=home] #sp .now b{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}body[data-v=home] #sp .now span,#sp .now .hint{color:inherit}
+body[data-v=home] #sp .bar{grid-area:2/1/3/3}body[data-v=home] #sp .bar u{background:#16202b26}body[data-v=home] #sp .bar i{background:#16202b}
+body[data-v=home] #sp .ctl{grid-area:3/1/4/3}body[data-v=home] #sp .ctl button{background:none;color:inherit;min-height:80px;border-radius:20px}body[data-v=home] #sp .ctl button:active{background:#16202b1a}
+body[data-v=home] #sp .ctl svg{width:46px;height:46px}body[data-v=home] #sp .ctl .pp svg{width:64px;height:64px}
+#lres{max-height:38vh;overflow:auto;margin-top:10px}#lres button{width:100%;justify-content:flex-start;text-align:left;margin-bottom:8px;padding:10px 14px}
 dialog{border:0;border-radius:22px;background:var(--pan);color:var(--ink);width:min(520px,92vw);padding:24px}
 dialog::backdrop{background:#000a}dialog h2{margin:0 0 12px;font-size:28px;font-weight:600}
 dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8px 0}
@@ -124,11 +149,12 @@ dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8p
 #side{margin-left:auto;display:flex;flex-direction:column;gap:10px;flex:none}#day{width:64px;height:64px;border-radius:50%;padding:0;background:var(--pan)}
 @media(orientation:portrait),(max-width:860px){
  body{grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}body[data-v] main,body[data-v] aside{grid-column:1}body[data-v=map] main,body[data-v=mus] aside{grid-row:2/-1}
- nav{flex-direction:row;align-items:center;overflow-x:auto}nav button{flex:1 0 76px;height:68px}
+ nav{flex-direction:row;align-items:center;overflow-x:auto;padding:4px 0}nav button{flex:1 0 76px;height:80px;min-height:0}nav button svg{width:50px;height:50px;padding:11px;border-radius:14px}
  nav>div{flex:none} #clock{font-size:34px;padding:0}#date{display:none}
- #player{flex:none;height:152px}#pre button{min-height:56px}}
-@media(orientation:portrait) and (min-height:950px){#player{height:352px}}
-@media(max-width:600px){#temp{display:none}#speed{width:84px;height:84px}#speed b{font-size:34px}}
+ #player{flex:none;height:152px}#pre button{min-height:56px}
+ body[data-v=home] #player{height:auto;min-height:152px}body[data-v=home] #sp{height:auto;grid-template:auto auto auto/108px minmax(0,1fr)}body[data-v=home] #sp .art{display:block;width:108px}body[data-v=home] #player iframe{height:152px}#places{padding:14px}#places>div button{min-height:72px}}
+@media(orientation:portrait) and (min-height:950px){#player{height:352px}body[data-v=home] #player iframe{height:352px}body[data-v=home] #sp{grid-template:auto auto auto/170px minmax(0,1fr)}body[data-v=home] #sp .art{width:170px;max-height:none}}
+@media(max-width:600px){#temp{display:none}#speed{min-width:0;height:60px;padding:0 12px}#speed b{font-size:32px}}
 </style></head><body data-v="home">
 <nav aria-label="Aplicaciones">
  <div><div id="clock"></div><div id="date"></div><div id="temp"></div></div>
@@ -147,6 +173,7 @@ dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8p
 </main>
 <aside>
  <div id="player"></div>
+ <section id="places"><header><h2>¿A dónde?</h2><button id="ped">Cambiar</button></header><div><button id="p0">Casa<span></span></button><button id="p1">Trabajo<span></span></button></div></section>
  <div id="pre"></div>
  <div class="row"><button id="edit">Editar botones</button><button id="spb">Conectar Spotify</button><button id="full">Pantalla completa</button></div>
 </aside>
@@ -155,6 +182,9 @@ dialog label{display:block;margin:12px 0 6px}dialog p{color:var(--dim);margin:8p
  <label for="el">Enlace de Spotify, Apple Music o YouTube</label><input id="el" required autocapitalize="off" autocomplete="off">
  <p>En la app de música: Compartir, luego Copiar enlace. Sirve una playlist, un álbum, una canción o un video.</p><p id="err" hidden>Ese enlace no sirve. Copia uno de Spotify, Apple Music o YouTube.</p>
  <div class="row"><button type="button" id="cancel">Cancelar</button><button>Guardar</button></div></form></dialog>
+<dialog id="ldlg"><form id="lf"><h2></h2><label for="la">Dirección y ciudad</label><input id="la" type="search" required autocomplete="off">
+ <p id="lm" role="status">Búscala y escoge la correcta. Se guarda solo en este aparato.</p><div id="lres"></div>
+ <div class="row" style="margin-top:10px"><button type="button" id="lc">Cancelar</button><button>Buscar</button></div></form></dialog>
 <dialog id="sdlg"><form id="sf"><h2>Conectar mi Spotify</h2>
  <ol><li>Entra a <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a> con tu cuenta Premium.</li>
  <li>Pícale a Create app. Ponle cualquier nombre y descripción.</li>
@@ -187,7 +217,7 @@ const parse=t=>{let m;
  if(m=t.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|shorts\/|live\/))([\w-]{11})/))return 'yt/'+m[1];
  if(m=t.match(/youtube\.com\/playlist\?(?:[^#\s]*&)?list=([\w-]+)/))return 'ytl/'+m[1]};
 let cur=get('cur',1),editing=false,slot=0;
-const isSp=u=>!/^(ytl?|am)\//.test(u);
+const editSlot=i=>open(i),isSp=u=>!/^(ytl?|am)\//.test(u);
 const goto=v=>document.querySelector(`nav [data-v=${v}]`).click();
 const play=(i,tap)=>{cur=i;put('cur',i);if(sp.on()&&isSp(pre[i].u)){sp.show();draw();cover();if(tap){sp.play({context:'spotify:'+pre[i].u.replace('/',':')});sp.open()}return}
  document.body.classList.remove('spn'); if(sp.on()&&tap)sp.pause();const f=document.createElement('iframe');
@@ -300,7 +330,7 @@ const sp=(()=>{
    return t.length||p.length?[mk('h3','','Canciones'),...t.map(z=>row(z.name+' · '+z.artists.map(y=>y.name).join(', '),z.album?.images?.slice(-1)[0]?.url,()=>pick({uri:z.uri,album:z.album?.uri}))),mk('h3','','Playlists'),...p]:[mk('h3','','No encontré nada con ese nombre.')]})};
   fill(async()=>{const [p,d]=await Promise.all([api('GET','/me/playlists?limit=50'),api('GET','/me/player/devices').catch(()=>null)]);return{p,d}},({p,d})=>{
    const use=(v,b)=>()=>{target=v;put('sp_dev',v);st={};show();cover();hint(v?'Va a sonar en '+b+'.':'Va a sonar aquí, en la página.');if(v)sync()};
-   return[mk('h3','','Mis botones'),...pre.map((z,i)=>z&&row(z.n,null,()=>play(i,true))).filter(Boolean),mk('h3','','Mis playlists'),...lists(p?.items),mk('h3','','Dónde suena'),row((target?'':'✓ ')+'Aquí, en esta página',null,use(null)),
+   return[mk('h3','','Mis botones'),...pre.map((z,i)=>z&&row(z.n,null,()=>play(i,true))).filter(Boolean),row('Agregar o cambiar botones',null,()=>{job++;l.replaceChildren(mk('h3','','Pícale al que quieras cambiar'),...pre.map((z,i)=>row(z?z.n:'+ Agregar',null,()=>editSlot(i))))}),mk('h3','','Mis playlists'),...lists(p?.items),mk('h3','','Dónde suena'),row((target?'':'✓ ')+'Aquí, en esta página',null,use(null)),
     ...(d?.devices||[]).filter(z=>z.id&&z.id!==here).map(z=>row((target===z.id?'✓ ':'')+z.name,null,use(z.id,z.name))),mk('h3','','Cuenta'),row('Desconectar Spotify',null,()=>out())]})};
  $('spb').onclick=()=>{if(on())lib();else alertar('')};$('scan').onclick=()=>$('sdlg').close();
  $('sf').onsubmit=e=>{e.preventDefault();const v=$('cid').value.trim();if(!/^[0-9a-f]{32}$/i.test(v)){$('serr').textContent='El Client ID son 32 letras y números. Cópialo completo.';$('serr').hidden=false;return}id=v;put('sp_id',id);login()};
@@ -407,11 +437,22 @@ const locate=()=>{if(!navigator.geolocation||!isSecureContext){gsay('El GPS nece
 locate();
 
 // Buscar destino y trazar ruta
+const geo=async q=>{const v=pos?`&viewbox=${pos[1]-1},${pos[0]+1},${pos[1]+1},${pos[0]-1}`:'';
+ const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=es&q='+encodeURIComponent(q)+v);if(!r.ok)throw 0;return r.json()};
+// Casa y Trabajo
+const PN=['Casa','Trabajo'];let places=get('lugares',[null,null]),pi=0,ped=false,pj=0;
+const drawP=()=>{$('places').classList.toggle('ed',ped);$('ped').textContent=ped?'Listo':'Cambiar';PN.forEach((n,i)=>$('p'+i).lastChild.textContent=ped?'Cambiar dirección':places[i]?places[i].n:'Agregar dirección')};
+const askP=i=>{pi=i;pj++;$('lf').querySelector('h2').textContent=PN[i];$('la').value='';$('lres').replaceChildren();$('lm').textContent='Búscala y escoge la correcta. Se guarda solo en este aparato.';$('ldlg').showModal()};
+PN.forEach((n,i)=>$('p'+i).onclick=()=>{const p=places[i];if(ped||!p)return askP(i);$('list').hidden=true;say('');go(p.to,n+': '+p.n)});
+$('ped').onclick=()=>{ped=!ped;drawP()};$('lc').onclick=()=>{pj++;$('ldlg').close()};
+$('lf').onsubmit=async e=>{e.preventDefault();const q=$('la').value.trim(),n=++pj;if(!q)return;$('la').blur();$('lres').replaceChildren();$('lm').textContent='Buscando…';
+ try{const a=await geo(q);if(n!==pj)return;$('lm').textContent=a.length?'Escoge la correcta:':'No la encontré. Prueba con la calle, el número y la ciudad.';
+  $('lres').replaceChildren(...a.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.display_name;b.onclick=()=>{places[pi]={n:x.display_name.split(',').slice(0,2).join(','),to:[+x.lat,+x.lon]};put('lugares',places);ped=false;drawP();$('ldlg').close()};return b}))
+ }catch{if(n===pj)$('lm').textContent='No se pudo buscar. Revisa el internet.'}};
+drawP();
 $('find').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').blur();$('list').hidden=true;say('Buscando…');
  const n=++job;
- try{const v=pos?`&viewbox=${pos[1]-1},${pos[0]+1},${pos[1]+1},${pos[0]-1}`:'';
-  const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&accept-language=es&q='+encodeURIComponent(q)+v);
-  if(!r.ok)throw 0;const a=await r.json();if(n!==job)return;
+ try{const a=await geo(q);if(n!==job)return;
   if(!a.length)return say('No encontré ese lugar. Prueba con la dirección y la ciudad.');
   say('');$('list').hidden=false;$('list').replaceChildren(...a.map(x=>{const b=document.createElement('button');b.type='button';b.textContent=x.display_name;
    b.onclick=()=>{$('list').hidden=true;go([+x.lat,+x.lon],x.display_name)};return b}))
